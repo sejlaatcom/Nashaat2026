@@ -1,0 +1,12 @@
+# حماية مجلد البيانات وملفات الإعداد
+RewriteEngine On
+RewriteRule ^data(/|$) - [F,L]
+RewriteRule ^api/(config|config\.sample|lib)\.php$ - [F,L]
+# تمرير ترويسة Authorization إلى PHP
+RewriteCond %{HTTP:Authorization} .
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+Options -Indexes
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "same-origin"
+</IfModule>
